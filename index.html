@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Weather forecast application with city search, current-location weather, and a 5-day forecast." />
+  <title>Weather Dashboard</title>
+  <link rel="stylesheet" href="dist/output.css" />
+</head>
+<body>
+  <div id="toast-container" class="toast-container"></div>
+
+  <header class="dashboard-header">
+    <h1>Weather Dashboard</h1>
+    <div class="unit-toggle" role="group" aria-label="Temperature unit">
+      <button id="celsius-btn" class="unit-btn active" type="button" aria-pressed="true">&deg;C</button>
+      <button id="fahrenheit-btn" class="unit-btn" type="button" aria-pressed="false">&deg;F</button>
+    </div>
+  </header>
+
+  <div class="dashboard-layout">
+    <aside class="sidebar" id="sidebar">
+      <label class="sidebar-label" for="city-input">Enter a City Name</label>
+
+      <div class="search-row">
+        <div class="input-wrapper" id="input-wrapper">
+          <input
+            type="text"
+            id="city-input"
+            class="sidebar-input"
+            placeholder="E.g., New York, London, Tokyo"
+            autocomplete="off"
+            aria-label="Enter city name"
+          />
+          <div id="recent-dropdown" class="recent-dropdown hidden"></div>
+        </div>
+        <button id="search-btn" class="sidebar-btn-search" type="button" aria-label="Search weather">Search</button>
+      </div>
+
+      <div class="sidebar-divider">
+        <span class="sidebar-divider-line"></span>
+        <span class="sidebar-divider-text">Or</span>
+        <span class="sidebar-divider-line"></span>
+      </div>
+
+      <button id="location-btn" class="sidebar-btn-location" type="button" aria-label="Use current location">Use Current Location</button>
+    </aside>
+
+    <main class="main-content">
+      <section id="weather-alert" class="hidden fade-in">
+        <div class="alert-banner">
+          <span class="alert-icon" aria-hidden="true">&#9888;&#65039;</span>
+          <div>
+            <strong id="alert-title">Extreme Temperature Alert</strong>
+            <span id="alert-message"></span>
+          </div>
+        </div>
+      </section>
+
+      <section id="loading-skeleton" class="hidden">
+        <div class="weather-card loading-card">
+          <div class="loading-lines">
+            <div class="skeleton skeleton-title"></div>
+            <div class="skeleton skeleton-line"></div>
+            <div class="skeleton skeleton-line short"></div>
+            <div class="skeleton skeleton-line tiny"></div>
+          </div>
+          <div class="skeleton skeleton-icon"></div>
+        </div>
+      </section>
+
+      <section id="current-weather" class="hidden">
+        <div class="weather-card fade-in">
+          <div class="weather-info">
+            <p class="weather-city-date" id="city-name">-</p>
+            <p class="weather-detail-line">
+              <span class="label">Temperature:</span>
+              <span id="current-temp">-</span>
+            </p>
+            <p class="weather-detail-line">
+              <span class="label">Wind:</span>
+              <span id="wind-speed">-</span>
+            </p>
+            <p class="weather-detail-line">
+              <span class="label">Humidity:</span>
+              <span id="humidity">-</span>
+            </p>
+          </div>
+          <div class="weather-icon-area">
+            <div id="weather-icon" class="weather-symbol" role="img" aria-label="weather icon"></div>
+            <span class="weather-icon-label" id="weather-desc">-</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="forecast-section" class="hidden">
+        <div class="forecast-section fade-in">
+          <h3 class="forecast-title">5-Day Forecast</h3>
+          <div class="forecast-grid" id="forecast-grid"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+node_modules/
+%APPDATA%/
+qa-screenshots/
+reference_ui.png
+*.pdf
