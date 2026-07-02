@@ -1,0 +1,39 @@
+name: Remove ShipProof from old repo
+
+on:
+  push:
+    branches:
+      - claude/shipproof-audit-app-vim3kg
+    paths:
+      - ".github/workflows/remove-shipproof.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout old repo branch
+        uses: actions/checkout@v4
+        with:
+          ref: claude/shipproof-audit-app-vim3kg
+          persist-credentials: true
+
+      - name: Remove ShipProof app folder
+        run: |
+          git rm -r shipproof
+          git rm .github/workflows/remove-shipproof.yml || true
+
+      - name: Commit cleanup
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing to remove."
+            exit 0
+          fi
+          git commit -m "Remove ShipProof app from old repo"
+          git push origin HEAD:claude/shipproof-audit-app-vim3kg
