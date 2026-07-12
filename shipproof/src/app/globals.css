@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+/*
+ * ShipProof theme — dark, modern SaaS.
+ * Chart series + status colors follow the validated data-viz palette
+ * (dark-surface steps); UI chrome uses a violet accent.
+ */
+@theme {
+  --color-background: #0b0b10;
+  --color-surface: #12121a;
+  --color-surface-2: #181822;
+  --color-surface-3: #1f1f2b;
+  --color-border: #26263a;
+  --color-border-strong: #33334a;
+
+  --color-foreground: #f2f2f7;
+  --color-secondary-fg: #b0b0c0;
+  --color-muted-fg: #83839a;
+
+  --color-accent: #8b7cf0;
+  --color-accent-strong: #6d5df6;
+  --color-accent-soft: #241f45;
+  --color-accent-fg: #c9c0ff;
+
+  --color-good: #0ca30c;
+  --color-warn: #fab219;
+  --color-serious: #ec835a;
+  --color-critical: #d03b3b;
+  --color-good-soft: #102513;
+  --color-warn-soft: #2b2210;
+  --color-critical-soft: #2c1416;
+
+  --color-series-1: #3987e5;
+  --color-series-2: #199e70;
+  --color-series-3: #c98500;
+  --color-series-4: #008300;
+  --color-series-5: #9085e9;
+  --color-series-6: #e66767;
+
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas,
+    "Liberation Mono", monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--color-accent) 40%, transparent);
+}
+
+/* Recessive scrollbars that fit the dark chrome */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border-strong) transparent;
+}
+
+/* Focus visibility — keyboard users always get a ring */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Print styles: the client report renders on white for paper/PDF */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-page {
+    box-shadow: none !important;
+  }
+  @page {
+    margin: 14mm;
+  }
+}
